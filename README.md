@@ -1,26 +1,26 @@
-# Sefirah Castle — 3D Portfolio Entrance & Grand Hall (Prompt 1)
+# V.D. Portfolio Website
 
-Interactive 3D architectural entrance to **Sefirah Castle**, built with Next.js App Router, TypeScript, React Three Fiber, Drei, GSAP, and Blender 5.3.
+Interactive 3D portfolio experience built with **Next.js**, **TypeScript**, **React Three Fiber**, **Three.js**, **GSAP**, and **Blender**.
 
-## Quick Start
+## Tech Stack
+
+- **Framework**: Next.js (App Router) + TypeScript
+- **3D & Animation**: React Three Fiber, Drei, Three.js, GSAP
+- **3D Authoring**: Modular Blender Python (`bpy`) -> glTF 2.0 (`.glb`)
+- **Styling**: Tailwind CSS + CSS Custom Properties
+
+## Getting Started
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Validation Commands
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-```bash
-npm run typecheck
-npm run lint
-npm run build
-```
+## Scripts
 
-## Regenerating the 3D Castle Asset (Blender 5.3)
-
-```powershell
-& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b -P "workbench\blender\castle\scripts\build_castle.py"
-```
-
-This saves the editable master scene at `workbench/blender/castle/source/castle-master.blend` and exports the runtime asset to `public/models/castle/castle.glb`.
+- `npm run dev` — Start development server
+- `npm run build` — Production build
+- `npm run typecheck` — TypeScript check
+- `npm run lint` — ESLint check
