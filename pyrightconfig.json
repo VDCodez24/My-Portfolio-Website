@@ -1,0 +1,10 @@
+{
+  "include": [
+    "workbench/blender/castle/scripts"
+  ],
+  "extraPaths": [
+    "workbench/blender/castle/scripts"
+  ],
+  "reportMissingImports": "none",
+  "reportMissingModuleSource": "none"
+}
