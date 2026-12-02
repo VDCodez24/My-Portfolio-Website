@@ -114,7 +114,7 @@ export function useIntroSequence() {
       },
     });
 
-    // 0.0 - 0.3s: Withdraw entry title & button
+    // 0.0 - 0.25s: Withdraw entry title & button
     tl.to(
       vals,
       {
@@ -125,7 +125,7 @@ export function useIntroSequence() {
       0,
     );
 
-    // 0.2 - 1.5s: Heavy gates swing open on hinge pivots
+    // 0.1 - 1.2s: Heavy gates swing open on hinge pivots
     tl.to(
       vals,
       {
@@ -136,7 +136,7 @@ export function useIntroSequence() {
       t.doorStartSec,
     );
 
-    // 0.5 - 4.5s: Camera advances through threshold into Grand Hall
+    // 0.3 - 4.2s: Camera advances through threshold into Grand Hall
     tl.to(
       vals,
       {
@@ -147,18 +147,18 @@ export function useIntroSequence() {
       t.cameraStartSec,
     );
 
-    // 1.5 - 2.4s: Layered grey mist rolls in
+    // 0.0 - 1.2s: Dense gray smoke fog accumulates to cover the entire screen
     tl.to(
       vals,
       {
         fogOpacity: 1,
         duration: t.fogPeakSec - t.fogInStartSec,
-        ease: 'sine.inOut',
+        ease: 'power2.inOut',
       },
       t.fogInStartSec,
     );
 
-    // 2.0 - 2.5s: Random quote fades in over mist
+    // 1.2 - 1.55s: Random quote fades in over the gray smoke (displayed 1.2 - 3.0s)
     tl.to(
       vals,
       {
@@ -169,24 +169,24 @@ export function useIntroSequence() {
       t.quoteInStartSec,
     );
 
-    // 3.9 - 4.4s: Quote fades out completely
+    // 3.0 - 3.7s: Quote fades out smoothly along with the dissipating smoke
     tl.to(
       vals,
       {
         quoteOpacity: 0,
         duration: t.quoteOutEndSec - t.quoteHoldEndSec,
-        ease: 'power1.in',
+        ease: 'sine.out',
       },
       t.quoteHoldEndSec,
     );
 
-    // 4.0 - 5.0s: Mist dissipates to reveal the Grand Hall
+    // 3.0 - 4.6s: Gray smoke slowly dissipates to reveal the Grand Hall
     tl.to(
       vals,
       {
         fogOpacity: 0,
         duration: t.fogOutEndSec - t.fogOutStartSec,
-        ease: 'sine.out',
+        ease: 'sine.inOut',
       },
       t.fogOutStartSec,
     );

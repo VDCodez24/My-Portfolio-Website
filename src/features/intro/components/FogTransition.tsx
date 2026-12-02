@@ -9,17 +9,37 @@ export function FogTransition({ fogLayerRef }: FogTransitionProps) {
     <div
       ref={fogLayerRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-30 opacity-0"
+      className="pointer-events-none fixed inset-0 z-30 overflow-hidden opacity-0"
       style={{
-        background:
-          'radial-gradient(circle at 50% 48%, rgba(142, 152, 164, 0.92) 0%, rgba(74, 84, 96, 0.96) 48%, rgba(18, 24, 32, 0.99) 100%)',
+        backgroundColor: '#5c6470',
+        backgroundImage:
+          'radial-gradient(circle at 50% 50%, rgba(124, 133, 146, 0.96) 0%, rgba(78, 86, 98, 0.99) 55%, rgba(42, 49, 59, 1) 100%)',
       }}
     >
+      {/* Billowing smoke layer 1 */}
       <div
-        className="fog-layer absolute -inset-12 opacity-65"
+        className="fog-layer absolute -inset-24 opacity-85 blur-2xl"
         style={{
-          background:
-            'radial-gradient(ellipse at 30% 40%, rgba(183, 193, 203, 0.35), transparent 60%), radial-gradient(ellipse at 72% 62%, rgba(139, 169, 198, 0.28), transparent 58%)',
+          backgroundImage:
+            'radial-gradient(ellipse 55% 45% at 24% 38%, rgba(188, 196, 206, 0.55), transparent 70%), radial-gradient(ellipse 60% 50% at 76% 64%, rgba(162, 171, 184, 0.50), transparent 72%)',
+        }}
+      />
+
+      {/* Billowing smoke layer 2 (counter-drifting) */}
+      <div
+        className="fog-layer-reverse absolute -inset-24 opacity-80 blur-3xl"
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse 50% 42% at 68% 28%, rgba(205, 212, 222, 0.48), transparent 68%), radial-gradient(ellipse 58% 48% at 32% 72%, rgba(145, 154, 168, 0.52), transparent 70%)',
+        }}
+      />
+
+      {/* Dense core smoke veil */}
+      <div
+        className="fog-layer absolute -inset-16 opacity-70 blur-xl"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 50% 50%, rgba(168, 177, 189, 0.45) 0%, rgba(84, 92, 104, 0.35) 60%, transparent 100%)',
         }}
       />
     </div>
