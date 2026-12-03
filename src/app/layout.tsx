@@ -2,9 +2,15 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Sefirah Castle — Entrance & Grand Hall',
+  title: 'Vanshaj Dudhe | CSE Undergraduate & Aspiring AI/ML Engineer',
   description:
-    'Interactive 3D architectural entrance to Sefirah Castle and its interior Grand Hall.',
+    'Personal portfolio of Vanshaj VijayKumar Dudhe — Computer Science Engineering undergraduate at GCOEN exploring Artificial Intelligence, Machine Learning, and software engineering.',
+  openGraph: {
+    title: 'Vanshaj Dudhe | CSE Undergraduate & Aspiring AI/ML Engineer',
+    description:
+      'Building intelligent systems, exploring artificial intelligence and transforming technical ideas into meaningful products.',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({
@@ -13,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <body>{children}</body>
     </html>
   );

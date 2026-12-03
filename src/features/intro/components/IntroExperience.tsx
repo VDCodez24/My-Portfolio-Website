@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
+import { InteriorHomepage } from '@/features/interior';
 import { WorldCanvas } from '@/features/world';
 import { useIntroSequence } from '../hooks/useIntroSequence';
 import { EntryOverlay } from './EntryOverlay';
@@ -14,6 +15,7 @@ export function IntroExperience() {
 
   const {
     phase,
+    interiorReady,
     activeQuote,
     reducedMotion,
     timelineValuesRef,
@@ -33,9 +35,15 @@ export function IntroExperience() {
     setResetCounter((c) => c + 1);
   }, []);
 
+  if (phase === 'revealed') {
+    return <InteriorHomepage />;
+  }
+
   return (
-    <main className="relative h-screen w-screen overflow-hidden bg-[#050a14]">
-      {webglUnavailable ? (
+    <div className="relative h-screen w-screen overflow-hidden bg-[#050a14]">
+      {interiorReady ? (
+        <InteriorHomepage />
+      ) : webglUnavailable ? (
         <WebGLFallback phase={phase} onEnter={startEntrance} onReplay={replayIntro} />
       ) : (
         <>
@@ -47,7 +55,6 @@ export function IntroExperience() {
             onGateActivate={startEntrance}
             onWebGLUnavailable={handleWebGLUnavailable}
           />
-          {/* Subtle atmospheric vignette keeping the center sharp */}
           <div
             aria-hidden="true"
             className="pointer-events-none fixed inset-0 z-10"
@@ -68,6 +75,6 @@ export function IntroExperience() {
 
       <FogTransition fogLayerRef={fogLayerRef} />
       <QuoteOverlay quoteLayerRef={quoteLayerRef} quote={activeQuote} />
-    </main>
+    </div>
   );
 }

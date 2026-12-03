@@ -26,6 +26,7 @@ function getReducedMotionSnapshot() {
 
 export function useIntroSequence() {
   const [phase, setPhase] = useState<IntroPhase>('idle');
+  const [interiorReady, setInteriorReady] = useState<boolean>(false);
   const [activeQuote, setActiveQuote] = useState<string>('');
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -80,6 +81,7 @@ export function useIntroSequence() {
     const vals = timelineValuesRef.current;
 
     if (reducedMotion) {
+      setInteriorReady(true);
       const tl = gsap.timeline({
         onUpdate: syncDomFromValues,
         onComplete: () => {
@@ -169,6 +171,9 @@ export function useIntroSequence() {
       t.quoteInStartSec,
     );
 
+    // 2.6s: Behind opaque gray smoke, swap in InteriorHomepage so it reveals seamlessly as smoke clears
+    tl.call(() => setInteriorReady(true), undefined, 2.6);
+
     // 3.0 - 3.7s: Quote fades out smoothly along with the dissipating smoke
     tl.to(
       vals,
@@ -204,6 +209,7 @@ export function useIntroSequence() {
     vals.quoteOpacity = 0;
     syncDomFromValues();
     lockRef.current = true;
+    setInteriorReady(true);
     setPhase('revealed');
   }, [cleanupTimeline, syncDomFromValues]);
 
@@ -212,11 +218,13 @@ export function useIntroSequence() {
     Object.assign(timelineValuesRef.current, INITIAL_VALUES);
     syncDomFromValues();
     lockRef.current = false;
+    setInteriorReady(false);
     setPhase('idle');
   }, [cleanupTimeline, syncDomFromValues]);
 
   return {
     phase,
+    interiorReady,
     activeQuote,
     reducedMotion,
     timelineValuesRef,

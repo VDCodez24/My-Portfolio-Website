@@ -15,6 +15,7 @@ export function EntryOverlay({
   entryOverlayRef,
   onEnter,
   onSkip,
+
 }: EntryOverlayProps) {
   return (
     <>
